@@ -1,0 +1,119 @@
+# Default values for ionos-dns-controller.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+# ---------------------------------------------------------------------------
+# Image
+# ---------------------------------------------------------------------------
+image:
+  repository: ghcr.io/YOUR_ORG/ionos-dns-controller
+  pullPolicy: IfNotPresent
+  # Overrides the image tag. Defaults to the chart's appVersion.
+  tag: ""
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+# ---------------------------------------------------------------------------
+# IONOS API credentials
+# Provide EITHER existingSecret OR (apiPrefix + apiSecret for dev/test only).
+# ---------------------------------------------------------------------------
+ionosApi:
+  # Reference an existing Kubernetes secret that contains the API key parts.
+  # The secret must have two keys: IONOS_API_PREFIX and IONOS_API_SECRET
+  existingSecret: ""            # e.g. "ionos-api-credentials"
+  existingSecretPrefixKey: "IONOS_API_PREFIX"
+  existingSecretSecretKey: "IONOS_API_SECRET"
+
+  # --- Inline values (NOT recommended for production) ----------------------
+  # Only used when existingSecret is empty. The chart will create a Secret.
+  apiPrefix: ""
+  apiSecret: ""
+
+# ---------------------------------------------------------------------------
+# Controller behaviour
+# ---------------------------------------------------------------------------
+controller:
+  # How often to reconcile DNS records (seconds)
+  reconcileInterval: 300
+  # Set to "true" to disable all write operations (useful for dry-run testing)
+  dryRun: "false"
+  logLevel: "INFO"
+
+# ---------------------------------------------------------------------------
+# DNS zone configuration
+# This is rendered into a ConfigMap mounted at /config/dns-config.yaml
+# ---------------------------------------------------------------------------
+zones:
+  - name: "example.com"
+    records:
+      - name: "example.com"
+        type: "A"
+        content: "203.0.113.10"
+        ttl: 3600
+      - name: "www.example.com"
+        type: "CNAME"
+        content: "example.com"
+        ttl: 3600
+      - name: "mail.example.com"
+        type: "MX"
+        content: "mail.example.com"
+        ttl: 3600
+        prio: 10
+      - name: "example.com"
+        type: "TXT"
+        content: "v=spf1 mx ~all"
+        ttl: 3600
+
+  # Add more zones as needed:
+  # - name: "another-domain.de"
+  #   records:
+  #     - name: "another-domain.de"
+  #       type: "A"
+  #       content: "203.0.113.20"
+  #       ttl: 3600
+
+# ---------------------------------------------------------------------------
+# Kubernetes resource settings
+# ---------------------------------------------------------------------------
+replicaCount: 1
+
+serviceAccount:
+  create: true
+  annotations: {}
+  name: ""
+
+podAnnotations: {}
+podLabels: {}
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1001
+  runAsGroup: 1001
+  fsGroup: 1001
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi
+
+# Node selection / tolerations / affinity
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
+# Extra environment variables to inject into the controller pod
+extraEnv: []
+# - name: HTTPS_PROXY
+#   value: "http://proxy.example.com:3128"

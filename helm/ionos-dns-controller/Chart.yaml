@@ -1,0 +1,19 @@
+apiVersion: v2
+name: ionos-dns-controller
+description: >
+  A Kubernetes controller that reconciles DNS records in IONOS Hosting DNS
+  against a desired state declared in values.yaml.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+keywords:
+  - dns
+  - ionos
+  - controller
+  - reconciler
+home: https://github.com/YOUR_ORG/ionos-dns-controller
+sources:
+  - https://github.com/YOUR_ORG/ionos-dns-controller
+maintainers:
+  - name: YOUR_NAME
+    email: YOUR_EMAIL

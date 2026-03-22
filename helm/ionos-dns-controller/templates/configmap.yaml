@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "ionos-dns-controller.fullname" . }}-config
+  labels:
+    {{- include "ionos-dns-controller.labels" . | nindent 4 }}
+data:
+  dns-config.yaml: |
+    zones:
+    {{- range .Values.zones }}
+      - name: {{ .name | quote }}
+        records:
+        {{- range .records }}
+          - name: {{ .name | quote }}
+            type: {{ .type | quote }}
+            content: {{ .content | quote }}
+            ttl: {{ .ttl | default 3600 }}
+            prio: {{ .prio | default 0 }}
+            disabled: {{ .disabled | default false }}
+        {{- end }}
+    {{- end }}
