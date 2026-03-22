@@ -1,6 +1,6 @@
 # ionos-dns-controller
 
-[![Build & Publish](https://github.com/YOUR_ORG/ionos-dns-controller/actions/workflows/docker-build.yml/badge.svg)](https://github.com/YOUR_ORG/ionos-dns-controller/actions/workflows/docker-build.yml)
+[![Build & Publish](https://github.com/frogger1993/ionos-dns-controller/actions/workflows/docker-build.yml/badge.svg)](https://github.com/YOUR_ORG/ionos-dns-controller/actions/workflows/docker-build.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A lightweight Kubernetes controller that continuously reconciles DNS records in
